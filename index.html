@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kwesi's Personal — Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="app-wrapper">
+
+  <!-- Sidebar  NAV-->
+  <aside class="sidebar">
+    <div class="logo">
+      <h1>Kwesi's Personal</h1>
+      <span>Task Management</span>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Views</div>
+      <button class="nav-btn active" data-filter="all">
+        <span class="icon">◈</span> All Tasks <span class="count" id="cnt-all">0</span>
+      </button>
+      <button class="nav-btn" data-filter="active">
+        <span class="icon">◇</span> Active <span class="count" id="cnt-active">0</span>
+      </button>
+      <button class="nav-btn" data-filter="completed">
+        <span class="icon">◆</span> Completed <span class="count" id="cnt-completed">0</span>
+      </button>
+    </div>
+
+    <div class="nav-section" style="margin-top:12px">
+      <div class="nav-label">Categories</div>
+      <button class="nav-btn" data-filter="cat-Personal">
+        <span class="icon">🏠</span> Personal <span class="count" id="cnt-Personal">0</span>
+      </button>
+      <button class="nav-btn" data-filter="cat-Work">
+        <span class="icon">💼</span> Work <span class="count" id="cnt-Work">0</span>
+      </button>
+      <button class="nav-btn" data-filter="cat-Urgent">
+        <span class="icon">⚡</span> Urgent <span class="count" id="cnt-Urgent">0</span>
+      </button>
+      <button class="nav-btn" data-filter="cat-Other">
+        <span class="icon">◎</span> Other <span class="count" id="cnt-Other">0</span>
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="theme-toggle">
+        <span id="theme-label">Light mode</span>
+        <button class="toggle-switch" id="theme-btn" title="Toggle dark mode"></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="topbar">
+      <h2 id="view-title">All Tasks</h2>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="search-input" placeholder="Search by title or description…"/>
+      </div>
+      <button class="add-btn" id="open-add-btn">+ New Task</button>
+    </div>
+
+    <div class="content">
+      <div class="stats-bar">
+        <div class="stat-card">
+          <div class="stat-label">Total</div>
+          <div class="stat-value" id="stat-total">0</div>
+        </div>
+        <div class="stat-card high">
+          <div class="stat-label">High Priority</div>
+          <div class="stat-value" id="stat-high">0</div>
+        </div>
+        <div class="stat-card done">
+          <div class="stat-label">Completed</div>
+          <div class="stat-value" id="stat-done">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active</div>
+          <div class="stat-value" id="stat-active">0</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <span class="toolbar-label">Sort by:</span>
+        <select class="sort-select" id="sort-select">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="priority">Priority (high → low)</option>
+          <option value="title">Title A–Z</option>
+        </select>
+      </div>
+
+      <div class="task-list" id="task-list"></div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay hidden" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">New Task</div>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <form id="task-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="f-title">Title *</label>
+        <input class="form-input" type="text" id="f-title" placeholder="What needs to be done?" maxlength="120"/>
+        <div class="form-error" id="err-title">Title is required.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="f-desc">Description</label>
+        <textarea class="form-textarea" id="f-desc" placeholder="Add more detail…" maxlength="500"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="f-priority">Priority *</label>
+          <select class="form-select" id="f-priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="f-category">Category *</label>
+          <select class="form-select" id="f-category">
+            <option value="Personal">Personal</option>
+            <option value="Work" selected>Work</option>
+            <option value="Urgent">Urgent</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="modal-cancel">Cancel</button>
+        <button type="submit" class="btn-primary" id="modal-submit">Add Task</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Notification container -->
+<div class="notif-container" id="notif-container"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
